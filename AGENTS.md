@@ -46,6 +46,13 @@ game adds later are excluded automatically. Spraying a `HydroponicTray` paints t
 a `PassiveVent` paints vents. Rails skip `RoboticArmDock`. Things with
 `HasColorState` are skipped, as vanilla does.
 
+**Cable painting crosses pylon links, on purpose (for now).** Power pylons and
+orbital microwave pylons (`PylonCableTerminus : Cable`, game 0.2.6414 and later)
+merge the cable networks at both ends into one `CableNetwork`, so painting a cable
+also paints the far side, which can be an orbital station. `ConnectedCables` follows
+open ends only, so the checkered walk does not cross the link: the far side gets
+its own walk, seeded by cell parity.
+
 **Order independence is required.** LaunchPad sends mod messages on its own
 transport channel (`(NetworkChannel)169`); the game uses `GeneralTraffic`. Ordering
 is only guaranteed within a channel, so the paint message can arrive before or after
